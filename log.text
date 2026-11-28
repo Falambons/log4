@@ -1,0 +1,698 @@
+FALAMBONS LEADERS EDITION | FLE
+in D:\FALAMBONS_NFSU2_ANDROID\Source\NFSU2-Revived-Android-v1.0.7\android >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                             $dir = "D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704"
+>>
+>> Write-Host "`n========== REPORT =========="
+>> Get-Content "$dir\report.txt"
+>>
+>> Write-Host "`n========== CRASHES =========="
+>> Get-Content "$dir\crashes.txt"
+>>
+>> Write-Host "`n========== GAME LOG =========="
+>> Get-Content "$dir\game_log.txt"
+>>
+>> Write-Host "`n========== LOGCAT ERROR =========="
+>> Select-String -Path "$dir\logcat.txt" `
+>>     -Pattern "FATAL EXCEPTION|Guest boot halted|resolution slot|guard check|SPEED2.EXE|Fatal signal|SIGSEGV|AndroidRuntime|libnfsu2" `
+>>     -Context 3,5 |
+>>     ForEach-Object { $_.ToString() }
+
+========== REPORT ==========
+NFSU2 1.0.7
+APK ABI: arm64-v8a
+Device: Xiaomi 23021RAA2Y
+Android: 14 (API 34)
+SoC: QTI SM6225
+Graphics API: Vulkan
+GPU Driver: System
+Date: Sat Nov 28 23:37:04 GMT+07:00 2026
+ABI: [arm64-v8a, armeabi-v7a, armeabi]
+
+Options:
+graphics_backend=auto
+resolution=50
+draw_distance=performance
+fps=60
+display_logs=off
+widescreen=off
+minimap=bottom
+pad_layout=console
+language=English UK
+
+========== CRASHES ==========
+Sat Nov 28 23:36:51 GMT+07:00 2026 io.mininxd.nfsu2:gpu_probe reason=1 status=0 description=
+Sat Nov 28 23:36:48 GMT+07:00 2026 io.mininxd.nfsu2:game reason=2 status=9 description=
+Sat Nov 28 23:36:41 GMT+07:00 2026 io.mininxd.nfsu2:game reason=2 status=9 description=
+Sat Nov 28 23:36:24 GMT+07:00 2026 io.mininxd.nfsu2:game reason=2 status=9 description=
+Sat Nov 28 23:28:53 GMT+07:00 2026 io.mininxd.nfsu2:game reason=3 status=0 description=
+
+========== GAME LOG ==========
+[2026-11-28 23:21:10.984] [INFO/System]: === Game Logger Initialized (PID 32037, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:21:11.319] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:21:44.908] [INFO/System]: === Game Logger Initialized (PID 321, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:21:45.237] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:22:03.895] [INFO/System]: === Game Logger Initialized (PID 1067, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:22:04.167] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:22:26.230] [INFO/System]: === Game Logger Initialized (PID 2089, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:22:26.468] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:36:09.276] [INFO/System]: === Game Logger Initialized (PID 17790, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:36:09.925] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:36:26.406] [INFO/System]: === Game Logger Initialized (PID 18173, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:36:26.619] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+[2026-11-28 23:36:43.541] [INFO/System]: === Game Logger Initialized (PID 18312, Device: Xiaomi 23021RAA2Y, Android 14) ===
+[2026-11-28 23:36:43.774] [INFO/Status]: SPEED2.EXE does not match expected image size/header
+
+========== LOGCAT ERROR ==========
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:28:11-28 23:21:21.228 32037 32037 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@a9d254c, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:29:11-28 23:21:21.251 32037 32037 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@a9d254c, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:30:--------- beginning of crash
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:31:11-28 23:21:37.989 32037 32037 E AndroidRuntime: FATAL EXCEPTION: main
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:32:11-28 23:21:37.989 32037 32037 E AndroidRuntime: Process: io.mininxd.nfsu2:game, PID: 32037
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:33:11-28 23:21:37.989 32037 32037 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(float, float) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeRoamStick and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeRoamStick__FF) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:34:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:35:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at io.mininxd.nfsu2.net.QuickChatManager.handleRightStick(QuickChatManager.java:44)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:36:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at io.mininxd.nfsu2.AdhocRoamClient.handleRightStick(AdhocRoamClient.java:168)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:37:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at io.mininxd.nfsu2.RacingControlsView.handleMenuGesture(RacingControlsView.java:1958)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:38:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at io.mininxd.nfsu2.RacingControlsView.onTouchEvent(RacingControlsView.java:2111)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:39:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.View.dispatchTouchEvent(View.java:15877)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:40:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3123)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:41:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2828)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:42:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.widget.PopupWindow$PopupDecorView.dispatchTouchEvent(PopupWindow.java:2568)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:43:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.View.dispatchPointerEvent(View.java:16155)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:44:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at com.xiaomi.mirror.MiuiMirrorImpl.isHandled(MiuiMirrorImpl.java:152)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:45:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:7829)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:46:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7595)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:47:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6970)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:48:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7027)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:49:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:6993)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:50:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7158)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:51:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7001)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:52:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7215)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:53:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6974)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:54:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7027)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:55:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:6993)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:56:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7001)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:57:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6974)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:58:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10138)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:59:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10089)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:60:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10053)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:61:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10299)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:62:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:304)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:63:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.os.MessageQueue.nativePollOnce(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:64:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.os.MessageQueue.next(MessageQueue.java:341)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:65:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.os.Looper.loopOnce(Looper.java:176)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:66:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.os.Looper.loop(Looper.java:318)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:67:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at android.app.ActivityThread.main(ActivityThread.java:8737)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:68:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at java.lang.reflect.Method.invoke(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:69:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:561)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:70:11-28 23:21:37.989 32037 32037 E AndroidRuntime:  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1013)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:71:11-28 23:21:37.991 32037 32037 W ScoutUtils: Failed to mkdir /data/miuilog/stability/memleak/heapdump/
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:72:11-28 23:21:38.112 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:73:11-28 23:21:39.372 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:74:11-28 23:21:39.489 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:75:11-28 23:21:44.660   321   321 D ActivityThread: useGrowthLimitOutExpendMethod invoke error.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:95:11-28 23:22:04.211  1067  1067 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:96:11-28 23:22:04.277  1067  1067 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:97:11-28 23:22:04.368  1067  1067 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:98:11-28 23:22:07.290  1067  1067 E AndroidRuntime: FATAL EXCEPTION: main
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:99:11-28 23:22:07.290  1067  1067 E AndroidRuntime: Process: io.mininxd.nfsu2:game, PID: 1067
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:100:11-28 23:22:07.290  1067  1067 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(float, float) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeRoamStick and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeRoamStick__FF) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:101:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:102:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at io.mininxd.nfsu2.net.QuickChatManager.handleRightStick(QuickChatManager.java:44)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:103:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at io.mininxd.nfsu2.AdhocRoamClient.handleRightStick(AdhocRoamClient.java:168)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:104:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at io.mininxd.nfsu2.RacingControlsView.handleMenuGesture(RacingControlsView.java:1958)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:105:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at io.mininxd.nfsu2.RacingControlsView.onTouchEvent(RacingControlsView.java:2111)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:106:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.View.dispatchTouchEvent(View.java:15877)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:107:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3123)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:108:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2828)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:109:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.widget.PopupWindow$PopupDecorView.dispatchTouchEvent(PopupWindow.java:2568)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:110:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.View.dispatchPointerEvent(View.java:16155)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:111:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at com.xiaomi.mirror.MiuiMirrorImpl.isHandled(MiuiMirrorImpl.java:152)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:112:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:7829)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:113:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7595)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:114:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6970)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:115:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7027)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:116:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:6993)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:117:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7158)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:118:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7001)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:119:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7215)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:120:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6974)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:121:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7027)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:122:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:6993)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:123:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7001)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:124:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:6974)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:125:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10138)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:126:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10089)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:127:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10053)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:128:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10299)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:129:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:304)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:130:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.os.MessageQueue.nativePollOnce(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:131:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.os.MessageQueue.next(MessageQueue.java:341)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:132:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.os.Looper.loopOnce(Looper.java:176)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:133:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.os.Looper.loop(Looper.java:318)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:134:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at android.app.ActivityThread.main(ActivityThread.java:8737)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:135:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at java.lang.reflect.Method.invoke(Native Method)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:136:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:561)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:137:11-28 23:22:07.290  1067  1067 E AndroidRuntime:         at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1013)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:138:11-28 23:22:07.292  1067  1067 W ScoutUtils: Failed to mkdir /data/miuilog/stability/memleak/heapdump/
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:139:11-28 23:22:07.566 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:140:11-28 23:22:07.955 29816 29816 W MessageMonitor: PerfMonitor: Slow Operation: Activity io.mininxd.nfsu2/.LauncherActivity onResume took 144ms
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:141:11-28 23:22:09.314 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:142:11-28 23:22:09.364 29816 29816 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.LauncherActivity@39d1ca8, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:231:11-28 23:36:08.510 17790 17815 I libMiGL : EnableDR: 0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:232:11-28 23:36:08.516 17790 17790 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:233:11-28 23:36:08.517 17790 17790 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:234:11-28 23:36:08.548 17790 17790 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:235:11-28 23:36:08.544 17790 17790 W inxd.nfsu2:game: type=1400 audit(0.0:29450): avc:  denied  { execstack } for  scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tclass=process permissive=0 app=io.mininxd.nfsu2
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:236:11-28 23:36:08.549 17790 17790 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:237:11-28 23:36:08.563 17790 17790 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:238:11-28 23:36:08.563 17790 17790 W RoamNativeBridge: libnfsu2_roam not loaded: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:239:11-28 23:36:08.563 17790 17790 E inxd.nfsu2:game: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:240:11-28 23:36:08.564 17790 17790 W RoamNativeBridge: nativeSetGameDataDir failed: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:241:11-28 23:36:08.584 17790 17790 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:242:11-28 23:36:08.595 17790 17790 W libc    : Access denied finding property "ro.vendor.df.effect.conflict"
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:243:11-28 23:36:08.592 17790 17790 W inxd.nfsu2:game: type=1400 audit(0.0:29451): avc:  denied  { read } for  name="u:object_r:vendor_displayfeature_prop:s0" dev="tmpfs" ino=425 scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:object_r:vendor_displayfeature_prop:s0 tclass=file permissive=0 app=io.mininxd.nfsu2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:246:11-28 23:36:08.623 17790 17790 I IconCustomizer: load icon config path null, valid rect RectF(3.57141, 3.57129, 96.4286, 96.4284), isFullMask false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:247:11-28 23:36:09.109 17790 17790 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/obb/io.mininxd.nfsu2: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:248:11-28 23:36:09.163 17790 17790 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:249:11-28 23:36:09.164 17790 17790 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=<unknown>): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:250:11-28 23:36:09.165 17790 17790 V threaded_app: Creating: 0x7918231a80
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:251:11-28 23:36:09.165 17790 17828 V threaded_app: Config: mcc=510 mnc=10 lang=in cnt=ID orien=2 touch=3 dens=360 keys=1 nav=1 keysHid=3 navHid=0 sdk=34 size=2 long=2 modetype=1 modenight=2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:252:11-28 23:36:09.171 17790 17828 I NFSU2   : DXVK persistent pipeline state cache: /data/user/0/io.mininxd.nfsu2/cache/dxvk-v2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:253:11-28 23:36:09.171 17790 17828 I NFSU2   : Guest memory self-check passed (32-bit offsets on ARM64)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:254:11-28 23:36:09.186 17790 17790 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:259:11-28 23:36:09.221 17790 17790 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:260:11-28 23:36:09.221 17790 17790 D NFSU2-Booster: libgraphics_cache not loaded for booster: dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:261:11-28 23:36:09.223 17790 17790 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:262:11-28 23:36:09.224 17790 17790 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:263:11-28 23:36:09.224 17790 17790 D NFSU2-PerfCores: Native affinity libraries not present, using Java fallback
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:264:11-28 23:36:09.231 17790 17790 I NFSU2-PerfCores: Detected performance cores mask: 0xf0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:265:11-28 23:36:09.233 17790 17790 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:266:11-28 23:36:09.233 17790 17790 D NFSU2-GameManager: libperf_cores not loaded for GameManager: dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:267:11-28 23:36:09.236 17790 17790 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:289:11-28 23:36:09.450 17790 17790 I NFSU2   : Android frame limit 60 FPS (0 means uncapped)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:290:11-28 23:36:09.452 17790 17790 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:291:11-28 23:36:09.456 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:292:11-28 23:36:09.457 17790 17790 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:293:11-28 23:36:09.459 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:294:11-28 23:36:09.461 17790 17790 I NFSU2-NetLog: [2026-11-28 23:36:09.460] [STEP] [EahubClassic] Online mode: nfsu2-web (WebSocket bridge) | server=nfsu2.xyz | roam=nfsu2.xyz | redirector_port=20920 | lobby_port=20922 | buddy_port=13505
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:295:11-28 23:36:09.461 17790 17790 I NFSU2   : Online startup [nfsu2-web (WebSocket bridge)] server=nfsu2.xyz
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:296:11-28 23:36:09.461 17790 17790 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:297:11-28 23:36:09.461 17790 17790 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:298:11-28 23:36:09.461 17790 17790 I NFSU2   : Gamepad labels: PS2 Cross Circle Square Triangle L1 L2 L3
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:299:11-28 23:36:09.470 17790 17790 D NFSU2   : Region auto-detect: GLOBALTEXTURESROW.BIN not found → game default (-1)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:300:11-28 23:36:09.470 17790 17790 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeRegion(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeRegion and Java_com_nfsu2_androidevolved_GameActivity_nativeRegion__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:301:11-28 23:36:09.470 17790 17790 W NFSU2   : Region option needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:302:11-28 23:36:09.472 17790 17790 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10663; state: ENABLED
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:303:11-28 23:36:09.475 17790 17790 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:304:11-28 23:36:09.487 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:305:11-28 23:36:09.488 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:306:11-28 23:36:09.489 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:307:11-28 23:36:09.490 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:308:11-28 23:36:09.491 17790 17790 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:309:11-28 23:36:09.491 17790 17790 D AdhocRoam: libroam_rs not loaded directly: dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:310:11-28 23:36:09.492 17790 17790 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:311:11-28 23:36:09.492 17790 17790 D AdhocRoam: libnfsu2_roam not loaded directly: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:312:11-28 23:36:09.499 17790 17835 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:313:11-28 23:36:09.522 17790 17790 I NFSU2-NetLog: [2026-11-28 23:36:09.522] [INFO] [System] === Network Logging Initialized (PID 17790, Device: Xiaomi 23021RAA2Y, Android 14) ===
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:314:11-28 23:36:09.523 17790 17790 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:315:11-28 23:36:09.524 17790 17790 I NFSU2-NetLog: [2026-11-28 23:36:09.524] [STEP] [AdhocRoam] Starting Adhoc Roam: Server=nfsu2.xyz, Room=, Name=Racer, Ghost=true, MAC=56:F1:AC:1C:E9:22
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:316:11-28 23:36:09.525 17790 17790 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:364:11-28 23:36:09.880 17790 17790 D VRI[GameActivity]: vri.Setup new sync=wmsSync-VRI[GameActivity]#0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:365:11-28 23:36:09.883 17790 17790 V threaded_app: NativeWindowRedrawNeeded: 0x7918231a80 -- 0x77ae835010
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:366:11-28 23:36:09.886 17790 17790 D VRI[GameActivity]: vri.reportDrawFinished
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:367:11-28 23:36:09.886 17790 17828 E NFSU2   : SPEED2.EXE does not match expected image size/header
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:368:11-28 23:36:09.925 17790 17828 I NFSU2-GameLog: [INFO/Status] SPEED2.EXE does not match expected image size/header
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:369:11-28 23:36:09.948 17790 17834 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:370:11-28 23:36:10.092 17790 17840 I NFSU2News: Successfully fetched custom news from https://api.mininxd.tech/nfsu2_news (1014 chars)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:371:11-28 23:36:10.245 17790 17790 V threaded_app: WindowFocusChanged: 0x7918231a80 -- 1
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:372:11-28 23:36:10.246 17790 17790 E inxd.nfsu2:game: hiddenapi: Accessing hidden field Landroid/view/WindowManager$LayoutParams;->preferredMinDisplayRefreshRate:F (runtime_flags=0, domain=platform, api=blocked,test-api) from Lio/mininxd/nfsu2/GameActivity; (domain=app, TargetSdkVersion=35) using reflection: denied
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:373:11-28 23:36:10.246 17790 17790 W inxd.nfsu2:game: hiddenapi: If this is a platform test consider enabling VMRuntime.ALLOW_TEST_API_ACCESS change id for this package.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:420:11-28 23:36:10.841 17790 17790 D VRI[PopupWindow:392c177]: vri.Setup new sync=wmsSync-VRI[PopupWindow:392c177]#8
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:421:11-28 23:36:10.853 17790 17790 D VRI[PopupWindow:392c177]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:422:11-28 23:36:10.854 17790 17790 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:423:11-28 23:36:10.854 17790 17790 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:424:11-28 23:36:11.011 17790 17865 I ServerApiClient: player_count: 2872 (roam=2872, online=105, total=6235, room=2872)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:425:11-28 23:36:11.011 17790 17865 I NFSU2-NetLog: [2026-11-28 23:36:11.011] [SUCCESS] [ServerApiClient] Polling /players succeeded: total=6235, roam=2872, online=105, room=2872
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:426:11-28 23:36:11.029 17790 17835 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:427:11-28 23:36:12.650 17790 17790 W MirrorManager: this model don't Support
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:428:11-28 23:36:12.699 17790 17813 W RenderInspector: DequeueBuffer time out on PopupWindow:392c177, count=3, avg=12 ms, max=18 ms.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:429:11-28 23:36:12.867 17790 17790 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:430:11-28 23:36:12.867 17790 17790 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:431:11-28 23:36:13.626 17790 17864 I NFSU2-NetLog: [2026-11-28 23:36:13.626] [STEP] [VirtualSwitchClient] Sending WebSocket Upgrade GET /lan?queue (Host=nfsu2.xyz, Origin=https://nfsu2.xyz)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:432:11-28 23:36:13.636 17790 17835 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:433:11-28 23:36:14.796 17790 17864 I VirtualSwitchClient: WebSocket connected successfully (101 Switching Protocols)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:434:11-28 23:36:14.796 17790 17864 I NFSU2-NetLog: [2026-11-28 23:36:14.796] [SUCCESS] [VirtualSwitchClient] WebSocket upgrade accepted (101 Switching Protocols) on nfsu2.xyz:443
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:435:11-28 23:36:14.810 17790 17835 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:569:11-28 23:36:23.868 18117 18117 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:570:11-28 23:36:23.868 18117 18117 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:571:11-28 23:36:23.869 18117 18117 D AdhocRoam: libroam_rs not loaded directly: dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:572:11-28 23:36:23.869 18117 18117 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:573:11-28 23:36:23.869 18117 18117 D AdhocRoam: libnfsu2_roam not loaded directly: dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:574:11-28 23:36:23.869 18117 18117 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:575:11-28 23:36:23.870 18117 18117 W RoamNativeBridge: libnfsu2_roam not loaded: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:576:11-28 23:36:23.871 18117 18117 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:577:11-28 23:36:23.972 18117 18117 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:578:11-28 23:36:23.973 18117 18146 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:579:11-28 23:36:23.974 18117 18146 I NFSU2-NetLog: [2026-11-28 23:36:23.974] [STEP] [ServerApiClient] Polling /players: https://nfsu2.xyz/players
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:580:11-28 23:36:23.988 18117 18117 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10663; state: DISABLED
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:660:11-28 23:36:26.119 18117 18117 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:661:11-28 23:36:26.119 18117 18117 D NFSU2-Booster: libgraphics_cache not loaded for booster: dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:662:11-28 23:36:26.119 18117 18117 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:663:11-28 23:36:26.119 18117 18117 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:664:11-28 23:36:26.119 18117 18117 D NFSU2-PerfCores: Native affinity libraries not present, using Java fallback
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:665:11-28 23:36:26.122 18117 18117 I NFSU2-PerfCores: Detected performance cores mask: 0xf0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:666:11-28 23:36:26.123 18117 18117 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:667:11-28 23:36:26.123 18117 18117 D NFSU2-GameManager: libperf_cores not loaded for GameManager: dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:668:11-28 23:36:26.125 18117 18117 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:699:11-28 23:36:26.307 18173 18193 I libMiGL : EnableDR: 0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:700:11-28 23:36:26.308 18173 18173 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:701:11-28 23:36:26.308 18173 18173 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:702:11-28 23:36:26.313 18173 18173 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): ok
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:703:11-28 23:36:26.314 18173 18173 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:704:11-28 23:36:26.308 18173 18173 W inxd.nfsu2:game: type=1400 audit(0.0:29455): avc:  denied  { execstack } for  scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tclass=process permissive=0 app=io.mininxd.nfsu2
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:705:11-28 23:36:26.322 18173 18173 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:706:11-28 23:36:26.322 18173 18173 W RoamNativeBridge: libnfsu2_roam not loaded: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:707:11-28 23:36:26.323 18173 18173 E inxd.nfsu2:game: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:708:11-28 23:36:26.323 18173 18173 W RoamNativeBridge: nativeSetGameDataDir failed: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:709:11-28 23:36:26.337 18173 18173 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:710:11-28 23:36:26.341 18173 18173 W libc    : Access denied finding property "ro.vendor.df.effect.conflict"
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:711:11-28 23:36:26.336 18173 18173 W inxd.nfsu2:game: type=1400 audit(0.0:29456): avc:  denied  { read } for  name="u:object_r:vendor_displayfeature_prop:s0" dev="tmpfs" ino=425 scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:object_r:vendor_displayfeature_prop:s0 tclass=file permissive=0 app=io.mininxd.nfsu2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:714:11-28 23:36:26.351 18173 18173 I IconCustomizer: load icon config path null, valid rect RectF(3.57141, 3.57129, 96.4286, 96.4284), isFullMask false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:715:11-28 23:36:26.373 18173 18173 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/obb/io.mininxd.nfsu2: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:716:11-28 23:36:26.380 18173 18173 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:717:11-28 23:36:26.380 18173 18173 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=<unknown>): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:718:11-28 23:36:26.380 18173 18173 V threaded_app: Creating: 0x79182320c0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:719:11-28 23:36:26.381 18173 18199 V threaded_app: Config: mcc=510 mnc=10 lang=in cnt=ID orien=2 touch=3 dens=360 keys=1 nav=1 keysHid=3 navHid=0 sdk=34 size=2 long=2 modetype=1 modenight=2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:720:11-28 23:36:26.381 18173 18199 I NFSU2   : DXVK persistent pipeline state cache: /data/user/0/io.mininxd.nfsu2/cache/dxvk-v2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:721:11-28 23:36:26.381 18173 18199 I NFSU2   : Guest memory self-check passed (32-bit offsets on ARM64)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:722:11-28 23:36:26.384 18173 18173 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:727:11-28 23:36:26.391 18173 18173 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:728:11-28 23:36:26.391 18173 18173 D NFSU2-Booster: libgraphics_cache not loaded for booster: dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:729:11-28 23:36:26.391 18173 18173 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:730:11-28 23:36:26.392 18173 18173 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:731:11-28 23:36:26.392 18173 18173 D NFSU2-PerfCores: Native affinity libraries not present, using Java fallback
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:732:11-28 23:36:26.396 18173 18173 I NFSU2-PerfCores: Detected performance cores mask: 0xf0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:733:11-28 23:36:26.397 18173 18173 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:734:11-28 23:36:26.397 18173 18173 D NFSU2-GameManager: libperf_cores not loaded for GameManager: dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:735:11-28 23:36:26.398 18173 18173 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:757:11-28 23:36:26.437 18173 18173 I NFSU2   : Android frame limit 60 FPS (0 means uncapped)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:758:11-28 23:36:26.438 18173 18173 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:759:11-28 23:36:26.440 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:760:11-28 23:36:26.441 18173 18173 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:761:11-28 23:36:26.441 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:762:11-28 23:36:26.442 18173 18173 I NFSU2-NetLog: [2026-11-28 23:36:26.441] [STEP] [EahubClassic] Online mode: nfsu2-web (WebSocket bridge) | server=nfsu2.xyz | roam=nfsu2.xyz | redirector_port=20920 | lobby_port=20922 | buddy_port=13505
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:763:11-28 23:36:26.442 18173 18173 I NFSU2   : Online startup [nfsu2-web (WebSocket bridge)] server=nfsu2.xyz
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:764:11-28 23:36:26.442 18173 18173 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:765:11-28 23:36:26.442 18173 18173 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:766:11-28 23:36:26.442 18173 18173 I NFSU2   : Gamepad labels: PS2 Cross Circle Square Triangle L1 L2 L3
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:767:11-28 23:36:26.445 18173 18173 D NFSU2   : Region auto-detect: GLOBALTEXTURESROW.BIN not found → game default (-1)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:768:11-28 23:36:26.445 18173 18173 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeRegion(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeRegion and Java_com_nfsu2_androidevolved_GameActivity_nativeRegion__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:769:11-28 23:36:26.446 18173 18173 W NFSU2   : Region option needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:770:11-28 23:36:26.447 18173 18173 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10663; state: ENABLED
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:771:11-28 23:36:26.449 18173 18202 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:772:11-28 23:36:26.449 18173 18173 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:773:11-28 23:36:26.457 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:774:11-28 23:36:26.458 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:776:11-28 23:36:26.459 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:777:11-28 23:36:26.459 18173 18173 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:778:11-28 23:36:26.460 18173 18173 D AdhocRoam: libroam_rs not loaded directly: dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:779:11-28 23:36:26.460 18173 18173 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:780:11-28 23:36:26.460 18173 18173 D AdhocRoam: libnfsu2_roam not loaded directly: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:781:11-28 23:36:26.464 18173 18173 I NFSU2-NetLog: [2026-11-28 23:36:26.464] [INFO] [System] === Network Logging Initialized (PID 18173, Device: Xiaomi 23021RAA2Y, Android 14) ===
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:782:11-28 23:36:26.464 18173 18173 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:783:11-28 23:36:26.465 18173 18173 I NFSU2-NetLog: [2026-11-28 23:36:26.464] [STEP] [AdhocRoam] Starting Adhoc Roam: Server=nfsu2.xyz, Room=, Name=Racer, Ghost=true, MAC=56:F1:AC:1C:E9:22
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:784:11-28 23:36:26.465 18173 18173 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:785:11-28 23:36:26.465 18173 18173 I AdhocRoam: Starting Adhoc Roam: Server=nfsu2.xyz Room= Name=Racer Ghost=true MAC=56:F1:AC:1C:E9:22
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:827:11-28 23:36:26.584 18173 18173 D VRI[GameActivity]: vri.reportNextDraw android.view.ViewRootImpl.performTraversals:4310 android.view.ViewRootImpl.doTraversal:2950 android.view.ViewRootImpl$TraversalRunnable.run:10238 android.view.Choreographer$CallbackRecord.run:1634 android.view.Choreographer$CallbackRecord.run:1643
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:828:11-28 23:36:26.584 18173 18173 D VRI[GameActivity]: vri.Setup new sync=wmsSync-VRI[GameActivity]#0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:829:11-28 23:36:26.585 18173 18173 V threaded_app: NativeWindowRedrawNeeded: 0x79182320c0 -- 0x77af347010
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:830:11-28 23:36:26.585 18173 18199 E NFSU2   : SPEED2.EXE does not match expected image size/header
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:831:11-28 23:36:26.588 18173 18173 D VRI[GameActivity]: vri.reportNextDraw android.view.ViewRootImpl.handleResized:2277 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6614 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6583 android.os.Handler.dispatchMessage:106
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:832:11-28 23:36:26.588 18173 18173 D VRI[GameActivity]: vri.Setup new sync=wmsSync-VRI[GameActivity]#2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:833:11-28 23:36:26.588 18173 18173 V threaded_app: NativeWindowRedrawNeeded: 0x79182320c0 -- 0x77af347010
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:834:11-28 23:36:26.589 18173 18173 D VRI[GameActivity]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:835:11-28 23:36:26.590 18173 18173 D VRI[GameActivity]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:838:11-28 23:36:26.615 18173 18173 W inxd.nfsu2:game: hiddenapi: If this is a platform test consider enabling VMRuntime.ALLOW_TEST_API_ACCESS change id for this package.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:839:11-28 23:36:26.618 18173 18173 D MiuiMultiWindowUtils: freeform resolution args raw data:{  "wide_default":{    "freeform_args": {        "vertical_portrait":{"aspect_ratio":0.626, "original_ratio":0.5643,"original_scale":0.74,"top_margin":0.168,"left_margin":0.484},        "horizontal_portrait":{"aspect_ratio":0.626, "original_ratio":0.5643,"original_scale":0.74,"top_margin":0.1222,"left_margin":0.59745},        "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.604,"top_margin":0.2596,"left_margin":0.2624},        "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.604,"top_margin":0.213,"left_margin":0.3758}    },    "mini_freeform_args":{        "vertical_portrait":{"original_ratio":0.147},        "horizontal_portrait":{"original_ratio":0.147},        "vertical_landscape":{"original_ratio":0.165},        "horizontal_landscape":{"original_ratio":0.165}    }  },  "narrow_default": {    "freeform_args": {        "vertical_portrait":{"aspect_ratio":0.626, "original_ratio":1,"original_scale":0.74,"top_margin":0.0753,"left_margin":-1},        "horizontal_portrait":{"aspect_ratio":0.626, "original_ratio":1,"original_scale":0.5756,"top_margin":-1,"left_margin":0.0753},        "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":0.6847,"original_scale":0.587,"top_margin":0.0753,"left_margin":-1},        "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":0.6847,"original_scale":0.587,"top_margin":-1,"left_margin":0.0753}    },    "mini_freeform_args":{        "vertical_portrait":{"original_ratio":0.26},        "horizontal_portrait":{"original_ratio":0.26},        "vertical_landscape":{"original_ratio":0.293},        "horizontal_landscape":{"original_ratio":0.293}    }  },  "regular_default": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.625, "original_ratio":1,"original_scale":0.7,"top_margin":0.109,"left_margin":-1},      "horizontal_portrait":{"aspect_ratio":0.6667, "original_ratio":1,"original_scale":0.6102,"top_margin":-1,"left_margin":0.026},      "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.4244,"top_margin":0.109,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.4244,"top_margin":-1,"left_margin":0.026}    },    "mini_freeform_args":{      "vertical_portrait":{"original_ratio":0.25},      "horizontal_portrait":{"original_ratio":0.25},      "vertical_landscape":{"original_ratio":0.25},      "horizontal_landscape":{"original_ratio":0.25}    }  },  "pad_default": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.375,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.375,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"original_ratio":0.144},      "horizontal_portrait":{"original_ratio":0.144},      "vertical_landscape":{"original_ratio":0.2},      "horizontal_landscape":{"original_ratio":0.2}    }  }}
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:840:11-28 23:36:26.619 18173 18173 D MiuiMultiWindowUtils: initFreeFormResolutionArgs failed, device is topaz
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:841:11-28 23:36:26.619 18173 18199 I NFSU2-GameLog: [INFO/Status] SPEED2.EXE does not match expected image size/header
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:842:11-28 23:36:26.619 18173 18173 D IS_CTS_MODE: false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:843:11-28 23:36:26.619 18173 18173 D MULTI_WINDOW_SWITCH_ENABLED: false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:844:11-28 23:36:26.625 18173 18173 W OpenGLRenderer: Unknown dataspace 0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:845:11-28 23:36:26.635 18173 18173 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:846:11-28 23:36:26.641 18173 18201 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:882:11-28 23:36:26.815 18173 18173 D VRI[PopupWindow:c20f616]: vri.Setup new sync=wmsSync-VRI[PopupWindow:c20f616]#8
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:883:11-28 23:36:26.820 18173 18173 D VRI[PopupWindow:c20f616]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:884:11-28 23:36:26.820 18173 18173 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:885:11-28 23:36:26.821 18173 18173 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:886:11-28 23:36:26.821 18173 18173 D VRI[PopupWindow:eb8b1ee]: vri.reportNextDraw android.view.ViewRootImpl.handleResized:2277 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6614 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6583 android.os.Handler.dispatchMessage:106
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:887:11-28 23:36:26.823 18173 18173 D VRI[PopupWindow:eb8b1ee]: vri.Setup new sync=wmsSync-VRI[PopupWindow:eb8b1ee]#10
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:888:11-28 23:36:26.836 18173 18173 D VRI[PopupWindow:eb8b1ee]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:889:11-28 23:36:27.511 18173 18219 I NFSU2-NetLog: [2026-11-28 23:36:27.511] [STEP] [VirtualSwitchClient] Sending WebSocket Upgrade GET /lan?queue (Host=nfsu2.xyz, Origin=https://nfsu2.xyz)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:890:11-28 23:36:27.525 18173 18202 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:967:11-28 23:36:37.609 18173 18191 E inxd.nfsu2:game: DynamicFPS DF open fail: No such file or directory
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:968:11-28 23:36:37.609 18173 18202 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:969:11-28 23:36:37.611 18173 18173 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:970:11-28 23:36:37.611 18173 18173 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:971:11-28 23:36:37.623 18173 18191 W RenderInspector: DequeueBuffer time out on PopupWindow:eb8b1ee, count=1, avg=11 ms, max=11 ms.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:972:11-28 23:36:38.235 18173 18219 I NFSU2-NetLog: [2026-11-28 23:36:38.234] [INFO] [AdhocRoam] Total peers count: 6226
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:973:11-28 23:36:38.236 18173 18219 I NFSU2-NetLog: [2026-11-28 23:36:38.235] [INFO] [AdhocRoam] Total peers count: 6226
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:974:11-28 23:36:38.252 18173 18202 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:975:11-28 23:36:38.274 18173 18202 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1102:11-28 23:36:43.440 18312 18334 I libMiGL : EnableDR: 0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1103:11-28 23:36:43.441 18312 18312 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1104:11-28 23:36:43.441 18312 18312 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1105:11-28 23:36:43.446 18312 18312 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1106:11-28 23:36:43.440 18312 18312 W inxd.nfsu2:game: type=1400 audit(0.0:29465): avc:  denied  { execstack } for  scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tclass=process permissive=0 app=io.mininxd.nfsu2
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1107:11-28 23:36:43.448 18312 18312 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1108:11-28 23:36:43.457 18312 18312 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1109:11-28 23:36:43.458 18312 18312 W RoamNativeBridge: libnfsu2_roam not loaded: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1110:11-28 23:36:43.458 18312 18312 E inxd.nfsu2:game: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1111:11-28 23:36:43.458 18312 18312 W RoamNativeBridge: nativeSetGameDataDir failed: No implementation found for void io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(java.lang.String) (tried Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir and Java_io_mininxd_nfsu2_net_RoamNativeBridge_nativeSetGameDataDir__Ljava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1112:11-28 23:36:43.472 18312 18312 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1113:11-28 23:36:43.476 18312 18312 W libc    : Access denied finding property "ro.vendor.df.effect.conflict"
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1114:11-28 23:36:43.472 18312 18312 W inxd.nfsu2:game: type=1400 audit(0.0:29466): avc:  denied  { read } for  name="u:object_r:vendor_displayfeature_prop:s0" dev="tmpfs" ino=425 scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:object_r:vendor_displayfeature_prop:s0 tclass=file permissive=0 app=io.mininxd.nfsu2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1117:11-28 23:36:43.485 18312 18312 I IconCustomizer: load icon config path null, valid rect RectF(3.57141, 3.57129, 96.4286, 96.4284), isFullMask false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1118:11-28 23:36:43.508 18312 18312 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/obb/io.mininxd.nfsu2: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1119:11-28 23:36:43.514 18312 18312 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1120:11-28 23:36:43.514 18312 18312 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_android.so using class loader ns clns-4 (caller=<unknown>): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1121:11-28 23:36:43.514 18312 18312 V threaded_app: Creating: 0x79182320c0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1122:11-28 23:36:43.515 18312 18338 V threaded_app: Config: mcc=510 mnc=10 lang=in cnt=ID orien=2 touch=3 dens=360 keys=1 nav=1 keysHid=3 navHid=0 sdk=34 size=2 long=2 modetype=1 modenight=2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1123:11-28 23:36:43.515 18312 18338 I NFSU2   : DXVK persistent pipeline state cache: /data/user/0/io.mininxd.nfsu2/cache/dxvk-v2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1124:11-28 23:36:43.515 18312 18338 I NFSU2   : Guest memory self-check passed (32-bit offsets on ARM64)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1125:11-28 23:36:43.518 18312 18312 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1130:11-28 23:36:43.525 18312 18312 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1131:11-28 23:36:43.525 18312 18312 D NFSU2-Booster: libgraphics_cache not loaded for booster: dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1132:11-28 23:36:43.526 18312 18312 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1133:11-28 23:36:43.526 18312 18312 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1134:11-28 23:36:43.526 18312 18312 D NFSU2-PerfCores: Native affinity libraries not present, using Java fallback
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1135:11-28 23:36:43.531 18312 18312 I NFSU2-PerfCores: Detected performance cores mask: 0xf0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1136:11-28 23:36:43.532 18312 18312 D nativeloader: Load libperf_cores.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1137:11-28 23:36:43.532 18312 18312 D NFSU2-GameManager: libperf_cores not loaded for GameManager: dlopen failed: library "libperf_cores.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1138:11-28 23:36:43.533 18312 18312 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1160:11-28 23:36:43.573 18312 18312 I NFSU2   : Android frame limit 60 FPS (0 means uncapped)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1161:11-28 23:36:43.574 18312 18312 I NFSU2-GameManager: Notified Android GameManager of active gameplay at 60 FPS target
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1162:11-28 23:36:43.576 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1163:11-28 23:36:43.576 18312 18312 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1164:11-28 23:36:43.577 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1165:11-28 23:36:43.578 18312 18312 I NFSU2-NetLog: [2026-11-28 23:36:43.577] [STEP] [EahubClassic] Online mode: nfsu2-web (WebSocket bridge) | server=nfsu2.xyz | roam=nfsu2.xyz | redirector_port=20920 | lobby_port=20922 | buddy_port=13505
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1166:11-28 23:36:43.578 18312 18312 I NFSU2   : Online startup [nfsu2-web (WebSocket bridge)] server=nfsu2.xyz
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1167:11-28 23:36:43.578 18312 18312 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1168:11-28 23:36:43.578 18312 18312 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1169:11-28 23:36:43.578 18312 18312 I NFSU2   : Gamepad labels: PS2 Cross Circle Square Triangle L1 L2 L3
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1170:11-28 23:36:43.581 18312 18312 D NFSU2   : Region auto-detect: GLOBALTEXTURESROW.BIN not found → game default (-1)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1171:11-28 23:36:43.582 18312 18312 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeRegion(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeRegion and Java_com_nfsu2_androidevolved_GameActivity_nativeRegion__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1172:11-28 23:36:43.582 18312 18312 W NFSU2   : Region option needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1173:11-28 23:36:43.583 18312 18312 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10663; state: ENABLED
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1174:11-28 23:36:43.584 18312 18341 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1175:11-28 23:36:43.585 18312 18312 D nativeloader: Load libgame_core.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgame_core.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1176:11-28 23:36:43.593 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1177:11-28 23:36:43.594 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1179:11-28 23:36:43.595 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1180:11-28 23:36:43.596 18312 18312 D nativeloader: Load libroam_rs.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libroam_rs.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1181:11-28 23:36:43.597 18312 18312 D AdhocRoam: libroam_rs not loaded directly: dlopen failed: library "libroam_rs.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1182:11-28 23:36:43.597 18312 18312 D nativeloader: Load libnfsu2_roam.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libnfsu2_roam.so" not found
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1183:11-28 23:36:43.597 18312 18312 D AdhocRoam: libnfsu2_roam not loaded directly: dlopen failed: library "libnfsu2_roam.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1184:11-28 23:36:43.606 18312 18312 I NFSU2-NetLog: [2026-11-28 23:36:43.606] [INFO] [System] === Network Logging Initialized (PID 18312, Device: Xiaomi 23021RAA2Y, Android 14) ===
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1185:11-28 23:36:43.607 18312 18312 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1186:11-28 23:36:43.607 18312 18312 I NFSU2-NetLog: [2026-11-28 23:36:43.607] [STEP] [AdhocRoam] Starting Adhoc Roam: Server=nfsu2.xyz, Room=, Name=Racer, Ghost=true, MAC=56:F1:AC:1C:E9:22
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1187:11-28 23:36:43.607 18312 18312 E inxd.nfsu2:game: No implementation found for java.lang.String io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[]) (tried Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac and Java_io_mininxd_nfsu2_AdhocRoamClient_nativeFormatMac___3B) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1188:11-28 23:36:43.608 18312 18312 I AdhocRoam: Starting Adhoc Roam: Server=nfsu2.xyz Room= Name=Racer Ghost=true MAC=56:F1:AC:1C:E9:22
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1230:11-28 23:36:43.734 18312 18312 V threaded_app: ContentRectChanged: l=0,t=108,r=2400,b=1080
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1231:11-28 23:36:43.736 18312 18312 D VRI[GameActivity]: vri.reportNextDraw android.view.ViewRootImpl.performTraversals:4310 android.view.ViewRootImpl.doTraversal:2950 android.view.ViewRootImpl$TraversalRunnable.run:10238 android.view.Choreographer$CallbackRecord.run:1634 android.view.Choreographer$CallbackRecord.run:1643
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1232:11-28 23:36:43.736 18312 18312 D VRI[GameActivity]: vri.Setup new sync=wmsSync-VRI[GameActivity]#0
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1233:11-28 23:36:43.737 18312 18338 E NFSU2   : SPEED2.EXE does not match expected image size/header
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1234:11-28 23:36:43.737 18312 18312 V threaded_app: NativeWindowRedrawNeeded: 0x79182320c0 -- 0x77aefa4010
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1235:11-28 23:36:43.740 18312 18312 D VRI[GameActivity]: vri.reportNextDraw android.view.ViewRootImpl.handleResized:2277 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6614 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6583 android.os.Handler.dispatchMessage:106
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1236:11-28 23:36:43.741 18312 18312 D VRI[GameActivity]: vri.Setup new sync=wmsSync-VRI[GameActivity]#2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1237:11-28 23:36:43.741 18312 18312 V threaded_app: NativeWindowRedrawNeeded: 0x79182320c0 -- 0x77aefa4010
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1238:11-28 23:36:43.742 18312 18312 D VRI[GameActivity]: vri.reportDrawFinished
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1244:11-28 23:36:43.771 18312 18312 D MiuiMultiWindowUtils: initFreeFormResolutionArgs failed, device is topaz
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1245:11-28 23:36:43.771 18312 18312 D IS_CTS_MODE: false
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1246:11-28 23:36:43.771 18312 18312 D MULTI_WINDOW_SWITCH_ENABLED: false
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1247:11-28 23:36:43.774 18312 18338 I NFSU2-GameLog: [INFO/Status] SPEED2.EXE does not match expected image size/header
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1248:11-28 23:36:43.776 18312 18312 W OpenGLRenderer: Unknown dataspace 0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1249:11-28 23:36:43.787 18312 18312 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1250:11-28 23:36:43.800 18312 18340 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/file  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1251:11-28 23:36:43.815 18312 18312 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for io.mininxd.nfsu2.GameActivity@7c84d6d, reason: AppDarkModeEnable
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1285:11-28 23:36:43.979 18312 18312 D VRI[PopupWindow:c20f616]: vri.Setup new sync=wmsSync-VRI[PopupWindow:c20f616]#8
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1286:11-28 23:36:43.987 18312 18312 D VRI[PopupWindow:c20f616]: vri.reportDrawFinished
+tiveSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1289:11-28 23:36:43.989 18312 18312 D VRI[PopupWindow:eb8b1ee]: vri.reportNextDraw android.view.ViewRootImpl.handleResized:2277 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6614 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6583 android.os.Handler.dispatc  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1290:11-28 23:36:43.997 18312 18312 D VRI[PopupWindow:eb8b1ee]: vri.Setup new sync=wmsSync-VRI[PopupWindow:eb8b1ee]#10
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1291:11-28 23:36:44.008 18312 18312 D VRI[PopupWindow:eb8b1ee]: vri.reportDrawFinished
+ chars)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1293:11-28 23:36:44.668 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:44.667] [STEP] [VirtualSwitchClient] Sending WebSocket Upgrade GET /lan?queue (Host=nfsu2.xyz, Origin=https://nfsu2.xyz)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1308:11-28 23:36:45.537 18312 18341 W ContextImpl: Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files: android.os.ServiceSpecificException:  (code -5)
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1309:11-28 23:36:45.607 18312 18312 W MirrorManager: this model don't Support
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1310:11-28 23:36:45.742 18312 18312 E inxd.nfsu2:game: No implementation found for void com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int) (tried Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition and Java_com_nfsu2_androidevolved_GameActivity_nativeSpeedometerPosition__I) - is the library loaded, e.g. System.loadLibrary?
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1311:11-28 23:36:45.742 18312 18312 W NFSU2   : Speedometer position needs a newer libnfsu2_android.so
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1312:11-28 23:36:46.985 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:46.984] [INFO] [AdhocRoam] Total peers count: 6226
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1313:11-28 23:36:46.985 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:46.985] [INFO] [AdhocRoam] Total peers count: 6227
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1314:11-28 23:36:46.985 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:46.985] [INFO] [AdhocRoam] Total peers count: 6226
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1315:11-28 23:36:46.985 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:46.985] [INFO] [AdhocRoam] Total peers count: 6226
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1316:11-28 23:36:46.985 18312 18358 I NFSU2-NetLog: [2026-11-28 23:36:46.985] [INFO] [AdhocRoam] Total peers count: 6227
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1426:11-28 23:36:50.262 18409 18409 D nativeloader: Load libgraphics_cache.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1427:11-28 23:36:50.263 18409 18409 D NFSU2_GpuProbe: libgraphics_cache.so not available for probe: dlopen failed: library "libgraphics_cache.so" not found
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1428:11-28 23:36:50.268 18409 18409 W nfsu2:gpu_probe: type=1400 audit(0.0:29467): avc:  denied  { execstack } for  scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tclass=process permissive=0 app=io.mininxd.nfsu2
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1429:11-28 23:36:50.272 18409 18409 D nativeloader: Load /data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/lib/arm64/libnfsu2_diagnostics.so using class loader ns clns-4 (caller=/data/app/~~h0dHZff7TRJzvEVBQQAbIQ==/io.mininxd.nfsu2-pmGqXVZqcn5CT9R7KY4duA==/base.apk): ok
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1430:11-28 23:36:50.279 18409 18409 W libc    : Access denied finding property "ro.vendor.df.effect.conflict"
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1431:11-28 23:36:50.276 18409 18409 W nfsu2:gpu_probe: type=1400 audit(0.0:29468): avc:  denied  { read } for  name="u:object_r:vendor_displayfeature_prop:s0" dev="tmpfs" ino=425 scontext=u:r:untrusted_app:s0:c151,c258,c512,c768 tcontext=u:object_r:vendor_displayfeature_prop:s0 tclass=file permissive=0 app=io.mininxd.nfsu2
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1432:11-28 23:36:50.285 18409 18409 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10663; state: ENABLED
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1433:11-28 23:36:50.289 18409 18409 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1434:11-28 23:36:50.295 18409 18409 D ScrollerOptimizationManager: registerConfigChangedListener
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1551:11-28 23:36:51.166 18117 18135 E OpenGLRenderer: Unable to match the desired swap behavior.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1552:11-28 23:36:51.186 18117 18135 E libEGL  : pre_cache appList: ,,
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1553:11-28 23:36:51.448 18409 18409 I nfsu2:gpu_probe: System.exit called, status: 0
+> D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1554:11-28 23:36:51.448 18409 18409 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1555:11-28 23:36:51.834 18117 18117 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda22@639ff29
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1556:11-28 23:36:51.845 18117 18135 D OpenGLRenderer: endAllActiveAnimators on 0x77c3f09800 (RippleDrawable) with handle 0x77c427c4a0
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1557:11-28 23:36:51.872 18117 18117 E o.mininxd.nfsu2: hiddenapi: Accessing hidden field Landroid/view/WindowManager$LayoutParams;->preferredMinDisplayRefreshRate:F (runtime_flags=0, domain=platform, api=blocked,test-api) from Lio/mininxd/nfsu2/LauncherActivity; (domain=app, TargetSdkVersion=35) using reflection: denied
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1558:11-28 23:36:51.872 18117 18117 W o.mininxd.nfsu2: hiddenapi: If this is a platform test consider enabling VMRuntime.ALLOW_TEST_API_ACCESS change id for this package.
+  D:\FALAMBONS_NFSU2_ANDROID\Build\Diagnostics\Extracted-233704\logcat.txt:1559:11-28 23:36:51.873 18117 18117 I HandWritingStubImpl: refreshLastKeyboardType: 1
+
+FALAMBONS LEADERS EDITION | FLE
+in D:\FALAMBONS_NFSU2_ANDROID\Source\NFSU2-Revived-Android-v1.0.7\android >
