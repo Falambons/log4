@@ -1,92 +1,110 @@
-# Analisis Log Diagnostik NFSU2
+# Analisis Diagnostik NFSU2 - Pembaruan Terbaru
 
-Hasil analisis dari [log.text](log.text). Laporan ini dibuat pada 28 November 2026 berdasarkan capture diagnostik `Extracted-233704`.
+Sumber utama: [log.text](log.text)
+
+Tanggal log: 28 November 2026
+
+Paket diagnostik: `Extracted-233704-Review`
 
 ## Ringkasan Perangkat
 
-- Versi: NFSU2 1.0.7
-- APK ABI: `arm64-v8a`
+- APK: NFSU2 1.0.7
+- ABI utama: `arm64-v8a`
 - Perangkat: Xiaomi 23021RAA2Y
-- Android: 14, API 34
-- SoC: QTI SM6225
+- Android: 14 / API 34
+- SoC: Qualcomm SM6225
 - Graphics API: Vulkan
-- GPU: System driver
+- GPU: Qualcomm Adreno
 - Resolusi aplikasi: 50
-- FPS: 60
-- Graphics backend: `auto`
-- Bahasa: English UK
+- Target FPS: 60
+- Backend: `auto`
 
-## Kesimpulan Utama
+## Kesimpulan
 
-Masalah paling serius adalah paket APK tidak berisi atau tidak memuat native library yang seharusnya ada. Karena implementasi JNI hilang, pemanggilan native dari Java gagal dan beberapa proses game berhenti atau mengalami masalah. Kegagalan ini berulang pada beberapa percobaan, sehingga bukan gangguan sekali saja.
+Masalah paling serius adalah mismatch paket native/JNI. `libnfsu2_android.so` berhasil dimuat, tetapi banyak library pendukung tidak ada di APK dan sebagian simbol Java tidak memiliki implementasi native.
 
-Ada dua kategori:
+Hasil kumulatif pada log terbaru:
 
-1. **Penyebab aktif/serius:** native library dan simbol JNI hilang, serta paket game tidak valid.
-2. **Gangguan lingkungan:** izin Android/SELinux untuk penyimpanan dan beberapa property vendor, akses hidden API, serta resolusi MIUI.
+| Temuan | Jumlah |
+|---|---:|
+| `dlopen failed` karena library tidak ditemukan | 153 |
+| Nama library `.so` yang hilang | 5 |
+| `No implementation found` untuk JNI | 31 |
+| `SPEED2.EXE` tidak cocok ukuran/header | 13 |
+| Gagal memastikan folder penyimpanan, `code -5` | 41 |
+| FATAL EXCEPTION/SIGSEGV/SIGABRT | 3 |
 
-`[INFO/Status]` dan pesan network lain menunjukkan aplikasi dapat memuat `libnfsu2_android.so`, membuka WebSocket, dan mengambil data, tetapi fitur native tertentu tetap tidak tersedia.
+Kegagalan network tidak menjadi penyebab utama: HTTPS news, polling player, dan WebSocket semuanya berhasil.
 
-## Temuan dan Kode Error
+## Temuan Utama
 
-### 1. Native library tidak dipaketkan atau tidak ditemukan
+### 1. Native library tidak tersedia
 
-Jumlah kemunculan `dlopen failed ... not found` pada log: **88**.
+Library yang hilang pada pemuatan APK:
 
-| Library | Jumlah kemunculan | Dampak |
-|---|---:|---|
-| `libnfsu2_roam.so` | 26 | Roam dan native bridge tidak dapat dimuat |
-| `libroam_rs.so` | 25 | implementasi roam Rust tidak tersedia |
-| `libgraphics_cache.so` | 16 | booster dan GPU cache tidak tersedia |
-| `libperf_cores.so` | 14 | fallback Java digunakan untuk core affinity |
-| `libgame_core.so` | 7 | fitur native game core tidak tersedia |
+| Library | Kemunculan |
+|---|---:|
+| `libperf_cores.so` | 43 |
+| `libgraphics_cache.so` | 34 |
+| `libroam_rs.so` | 31 |
+| `libnfsu2_roam.so` | 26 |
+| `libgame_core.so` | 19 |
 
-Contoh utama:
+Contoh error aktual:
 
 ```text
-dlopen failed: library "libnfsu2_roam.so" not found
-dlopen failed: library "libroam_rs.so" not found
-dlopen failed: library "libgraphics_cache.so" not found
 dlopen failed: library "libperf_cores.so" not found
+dlopen failed: library "libgraphics_cache.so" not found
+dlopen failed: library "libroam_rs.so" not found
+dlopen failed: library "libnfsu2_roam.so" not found
 dlopen failed: library "libgame_core.so" not found
 ```
 
-Yang berhasil dimuat:
+Library utama tetap berhasil:
 
 ```text
-Load /data/app/.../lib/arm64/libnfsu2_android.so ...: ok
+Load .../lib/arm64/libnfsu2_android.so ...: ok
 Guest memory self-check passed (32-bit offsets on ARM64)
+NFSU2 : DXVK persistent pipeline state cache: /data/user/0/io.mininxd.nfsu2/cache/dxvk-v2
 ```
 
-**Rekomendasi**
+Penyebab kemungkinan:
 
-- Pastikan seluruh `.so` disertakan di `app/src/main/jniLibs/arm64-v8a/`.
-- Pastikan nama library dan ABI match arm64. Jangan hanya menaruh `.so` di folder APK/ASSETS tanpa packaging Gradle.
-- Periksa `sourceSets.jniLibs.srcDirs`, `packagingOptions.jniLibs`, dan packaging APK AAB/APK.
-- Gunakan fallback Java tanpa JNI untuk fitur tambahan, tetapi fitur inti tidak boleh langsung menyebabkan crash saat library hilang.
-- Jangan menampilkan native call sebagai sukses bila `dlopen` gagal.
+- `.so` pendukung tidak berada di APK AAB/APK.
+- Build hanya menghasilkan beberapa library untuk ABI arm64.
+- Gradle/sourceSet salah sehingga library tidak masuk bundle.
+- Library bernama benar tetapi bergantung pada library lain yang juga hilang.
 
-### 2. Implementasi JNI tidak ditemukan
+Wajib diperbaiki:
 
-Jumlah kemunculan `No implementation found` pada log: **25**.
+- Sisipkan semua `.so` ke `app/src/main/jniLibs/arm64-v8a/`.
+- Periksa `sourceSets.jniLibs.srcDirs` dan `packagingOptions.jniLibs`.
+- Pastikan library tersedia di AAB dan hasil split APK.
+- Jalankan `unzip -l app.apk 'lib/*'`.
+- Jangan mengaktifkan fitur native jika `dlopen` gagal.
 
-| Simbol Java/native | Kemunculan |
+### 2. JNI symbol tidak ditemukan
+
+Ada 31 kejadian `No implementation found`.
+
+| Method JNI | Kemunculan |
 |---|---:|
-| `com.nfsu2.androidevolved.GameActivity.nativeSpeedometerPosition(int)` | 8 |
-| `io.mininxd.nfsu2.net.RoamNativeBridge.nativeSetGameDataDir(String)` | 6 |
-| `io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[])` | 6 |
-| `com.nfsu2.androidevolved.GameActivity.nativeRegion(int)` | 3 |
-| `io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(float, float)` | 2 |
+| `nativeSpeedometerPosition(int)` | 9 |
+| `nativeSetGameDataDir(String)` | 6 |
+| `nativeFormatMac(byte[])` | 6 |
+| `nativeSyncSettings()` | 5 |
+| `nativeRegion(int)` | 3 |
+| `nativeRoamStick(float,float)` | 2 |
 
 Contoh fatal:
 
 ```text
-FATAL EXCEPTION: main
-Process: io.mininxd.nfsu2:game
 java.lang.UnsatisfiedLinkError:
 No implementation found for void
 io.mininxd.nfsu2.net.RoamNativeBridge.nativeRoamStick(float,float)
 ```
+
+Contoh yang berulang:
 
 ```text
 No implementation found for void
@@ -97,47 +115,55 @@ com.nfsu2.androidevolved.GameActivity.nativeRegion(int)
 
 No implementation found for java.lang.String
 io.mininxd.nfsu2.AdhocRoamClient.nativeFormatMac(byte[])
+
+No implementation found for int
+io.mininxd.nfsu2.GameOptions.nativeSyncSettings()
 ```
 
-**Rekomendasi**
+Wajib diperbaiki:
 
-- Jalankan `nm -D` atau `llvm-nm -D` pada `.so` untuk memastikan nama JNI dan signature ada.
-- Cocokkan nama kelas Java, nama method, dan signature parameter/return type dengan symbol C/C++.
-- Lebih aman gunakan `RegisterNatives` agar nama tidak bergantung pada format symbol JNI tradisional.
-- Setelah `System.loadLibrary(...)`, cek `UnsatisfiedLinkError` dan tandai fitur sebagai tidak tersedia.
-- Hapus atau proteksi pemanggilan native yang opsional; wajib membungkus native call agar UI tidak memanggil metode yang tidak terimplementasi.
-- Harmonisasikan package lama `com.nfsu2.androidevolved.GameActivity` dengan package aktif `io.mininxd.nfsu2` jika kedua package tidak sengaja dicampur.
+- Cocokkan nama kelas Java dan paket native.
+- Cocokkan nama method serta seluruh signature.
+- Jalankan `nm -D` atau `llvm-nm -D` pada `.so`.
+- Pilih nama symbol JNI tradisional atau implementasikan `RegisterNatives`.
+- Load library sekali saat startup; catat kegagalan `UnsatisfiedLinkError`.
+- Semua pemanggilan native opsional harus memiliki fallback Java.
+- Jangan terus memanggil native method setelah library gagal dimuat.
+- Harmonisasikan package lama `com.nfsu2.androidevolved` dan package baru `io.mininxd.nfsu2`.
 
-### 3. Header atau ukuran `SPEED2.EXE` tidak cocok
+### 3. `SPEED2.EXE` tidak valid
 
-Pesan ini muncul **13 kali**:
+Pesan muncul 13 kali:
 
 ```text
 SPEED2.EXE does not match expected image size/header
 ```
 
-Pesan ini mengindikasikan executable game yang disalin atau diekstrak tidak cocok dengan ukuran/header yang diharapkan. Ini bisa menyebabkan emulator memuat file yang salah atau korup.
+Arti:
 
-**Rekomendasi**
+- Ukuran executable tidak cocok baseline.
+- PE header tidak cocok atau korup.
+- Guest mungkin dijalankan dengan data game yang salah.
 
-- Bandingkan hash SHA-256 `SPEED2.EXE` terhadap hash baseline versi 1.0.7.
-- Tambahkan validasi format yang memeriksa ukuran, PE magic (`MZ`), serta offset/struktur yang relevan sebelum guest boot.
-- Jika tidak cocok, hentikan boot dengan pesan yang jelas dan arahkan pengguna memasang ulang game data.
-- Jangan terus menjalankan guest ketika ukuran/header tidak valid.
+Wajib diperbaiki:
 
-### 4. Crash dan status proses
+- Hitung hash SHA-256 `SPEED2.EXE`.
+- Bandingkan hash, ukuran, PE magic `MZ`, dan struktur executable terhadap build resmi.
+- Validasi sebelum guest boot.
+- Tampilkan pesan instal ulang game data jika file salah.
+- Jangan mulai emulator jika executable gagal validasi.
 
-Android Runtime fatal pertama:
+### 4. Crash proses
+
+FATAL EXCEPTION yang tercatat:
 
 ```text
 FATAL EXCEPTION: main
-java.lang.UnsatisfiedLinkError
-nativeRoamStick(...)
+Process: io.mininxd.nfsu2:game
+UnsatisfiedLinkError - nativeRoamStick
 ```
 
-Proses itu berulang pada PID `32037` dan `1067`.
-
-Crash tracker mencatat:
+Crash tracker:
 
 ```text
 gpu_probe reason=1 status=0
@@ -147,126 +173,144 @@ game reason=2 status=9
 game reason=3 status=0
 ```
 
-Interpretasi aman:
+Interpretasi:
 
-- `reason=2`, `status=9` berulang pada proses `:game` dan kemungkinan merupakan crash fatal atau penghentian proses native utama, tetapi log tidak memuat simbol backtrace SIGSEGV/SIGABRT.
-- `reason=1`, `status=0` pada `:gpu_probe` berarti proses probe gagal selesai.
-- `reason=3`, `status=0` perlu ditelusuri lewat tombstone atau log tambahan.
-- Status dan reason Android adalah kode crash/tombstone aplikasi, bukan kode HTTP atau kode error jaringan.
+- `:game reason=2 status=9` berulang dan perlu dianggap crash native/proses fatal.
+- `:gpu_probe reason=1 status=0` berarti proses GPU probe tidak selesai normal.
+- `reason=3 status=0` belum cukup bukti untuk menentukan penyebab tanpa tombstone/backtrace.
+- Tombstone atau `SIGSEGV/SIGABRT` native belum lengkap pada capture ini.
 
-**Rekomendasi**
+Wajib diperbaiki:
 
-- Simpan tombstone tambahan dan native backtrace pada build berikutnya.
-- Tambahkan crash breadcrumbs untuk `dlopen`, `RegisterNatives`, validasi game image, dan setiap native call.
-- Matikan fitur yang gagal secara graceful sebelum crash menghentikan proses.
+- Tambahkan breadcrumb untuk startup native, `dlopen`, `RegisterNatives`, dan validasi executable.
+- Simpan native backtrace/tombstone pada build diagnostik.
+- Cegah JNI call dilakukan saat library tersedia status `false`.
+- Gunakan logging terstruktur untuk library dan method gagal.
 
-### 5. Gagal memastikan direktori penyimpanan
+### 5. Penyimpanan eksternal gagal
 
-Kesalahan berulang menggunakan Android `ServiceSpecificException` dengan `code -5`:
+Terdapat 41 kejadian `Failed to ensure` dan `ServiceSpecificException code -5`.
+
+Contoh:
 
 ```text
-Failed to ensure /storage/.../Android/obb/io.mininxd.nfsu2
-Failed to ensure /storage/.../Android/data/io.mininxd.nfsu2/files
+Failed to ensure /storage/92A816A5A81687BD/Android/obb/io.mininxd.nfsu2
+Failed to ensure /storage/92A816A5A81687BD/Android/data/io.mininxd.nfsu2/files
+android.os.ServiceSpecificException: (code -5)
 ```
 
-Kode `-5` adalah bagian dari Android `ServiceSpecificException` pada context ini; penyebab tertaut pada Storage Manager/penyimpanan eksternal, bukan OpenGL atau JNI.
+Wajib diperbaiki:
 
-**Rekomendasi**
+- Simpan data wajib di `/data/user/0/io.mininxd.nfsu2/files`.
+- Anggap external storage dan OBB sebagai optional.
+- Jangan mengandalkan UUID volume hardcoded.
+- Tangani `getExternalFilesDir`, `getObbDir`, dan `MediaStore` yang mengembalikan `null`.
+- Tambahkan fallback scoped storage.
+- Cek mount dan permission sebelum menulis.
 
-- Gunakan direktori internal `/data/user/0/io.mininxd.nfsu2/files` sebagai data wajib.
-- Gunakan external storage hanya untuk aset opsional.
-- Jangan mengandalkan volume `92A816A5A81687BD` tetap tersedia.
-- Tangani hasil kegagalan `getExternalFilesDir` dan `getObbDir` sebagai `null` atau error.
-- Tambahkan fallback ke scoped storage dan sarankan grant jika fitur benar-benar membutuhkan external storage.
+### 6. Peringatan lingkungan dan platform
 
-### 6. Peringatan Android dan MIUI
-
-Peringatan non-fatal yang tercatat:
+Peringatan yang tercatat:
 
 ```text
 avc: denied { execstack }
 Access denied finding property "ro.vendor.df.effect.conflict"
-avc: denied { read } vendor_displayfeature_prop
-Accessing hidden field ... preferredMinDisplayRefreshRate:F
-hidden field/runtime API: denied
-initFreeFormResolutionArgs failed, device is topaz
+Access denied finding property "vendor.migl.debug"
+SELinux denied reading vendor_displayfeature_prop
+Accessing hidden preferredMinDisplayRefreshRate:F - denied
+MiuiMultiWindowUtils: initFreeFormResolutionArgs failed, device is topaz
 Unknown dataspace 0
 MirrorManager: this model don't Support
 DynamicFPS DF open fail: No such file or directory
 Unable to match the desired swap behavior
-Failed to mkdir /data/miuilog/stability/memleak/heapdump/
-useGrowthLimitOutExpendMethod invoke error
+DequeueBuffer timeout
+OpenGLRenderer: Unable to match the desired swap behavior
+Failed to mkdir /data/miuilog/stability/memleak/heapdump
 ```
 
-**Rekomendasi**
+Wajib diperbaiki:
 
-- Hapus atau hindari executable stack dan native code yang membutuhkan `execstack`.
-- Jangan gunakan hidden API `preferredMinDisplayRefreshRate` pada Android 14/API 34 atau gunakan public API dan capability check.
-- Gunakan fallback refresh-rate saat property/vendor field ditolak.
-- Jangan treat SELinux/Xiaomi vendor warning sebagai penyebab utama jika native library juga hilang.
-- Perbaiki mapping resolusi MIUI `topaz`, tetapi anggap sebagai warning.
-- DynamicFPS yang gagal membuka file DF harus memakai mode otomatis/default bila file tidak ada.
+- Hapus executable stack; native code tidak boleh meminta `execstack`.
+- Ganti hidden field refresh-rate dengan public API/capability check.
+- Tambahkan fallback jika Xiaomi vendor property ditolak.
+- Tambahkan mapping `topaz` untuk MIUI freeform resolution.
+- Anggap `Unknown dataspace 0` sebagai fallback renderer.
+- Tidak menggunakan DynamicFPS file bila file tidak ada.
+- Gunakan OpenGL fallback jika Vulkan/swapchain tidak cocok.
+- Tidak menganggap SELinux/vendor warning sebagai penyebab utama selama native library juga hilang.
 
-### 7. Jaringan dan layanan yang berhasil
+## Bukti Jaringan yang Berhasil
 
-Beberapa komponen tidak bermasalah:
+Komponen berikut berhasil dan tidak perlu dianggap penyebab crash:
 
 ```text
 Successfully fetched custom news from https://api.mininxd.tech/nfsu2_news
 Polling /players succeeded
 WebSocket upgrade accepted (101 Switching Protocols) on nfsu2.xyz:443
-Online startup [nfsu2-web (WebSocket bridge)]
+WebSocket connected successfully
+VirtualSwitchClient /lan?queue
 Total peers count: 6226
 ```
 
-Ini membuktikan DNS, HTTPS, dan konektivitas WebSocket berfungsi. Jangan mengganti server atau jaringan hanya berdasarkan log ini.
+## Urutan Fix
 
-## Urutan Perbaikan yang Direkomendasikan
+### P0: Perbaiki paket native
 
-1. **Prioritas P0 — Audit dan perbaiki paket native**
-   - Buktikan kelima library ada di APK AAB/APK untuk ABI `arm64-v8a`.
-   - Pastikan simbol native dan JNI signature benar.
-   - Ubah native call opsional menjadi fallback Java.
+1. Pastikan kelima library pendukung ada di `arm64-v8a`.
+2. Pastikan semua JNI symbol terdaftar.
+3. Hilangkan crash `UnsatisfiedLinkError`.
+4. Validasi APK dengan perintah `unzip -l`.
 
-2. **Prioritas P0 — Validasi `SPEED2.EXE`**
-   - Periksa hash, ukuran, PE header, dan game data sebelum boot.
-   - Berikan pesan error yang dapat ditindaklanjuti.
+### P0: Validasi game image
 
-3. **Prioritas P1 — Tambahkan preflight native**
-   - Cek setiap library sebelum `loadLibrary`.
-   - Cek semua JNI registration.
-   - Jalankan smoke test: open game, open menu, right-stick, speedometer, region, dan roam.
+1. Hitung dan tetapkan hash resmi `SPEED2.EXE`.
+2. Validasi ukuran dan PE header sebelum boot.
+3. Beri pesan reinstall yang jelas.
 
-4. **Prioritas P1 — Perbaiki penyimpanan**
-   - Prioritaskan internal storage.
-   - Jadikan external/OBB optional.
+### P1: Tambahkan preflight
 
-5. **Prioritas P2 — Bersihkan compatibility warnings**
-   - Hapus penggunaan hidden API yang ditolak.
-   - Tambahkan fallback MIUI/Vulkan/OpenGL.
-   - Hapus asumsi DynamicFPS file selalu ada.
+1. Cek library sebelum `System.loadLibrary`.
+2. Cek registration/symbol native.
+3. Cek data, OBB, dan storage.
+4. Uji setiap native feature secara terpisah.
 
-## Pengujian Pasca-Fix
+### P1: Perbaiki fallback
 
-Minimal wajib lolos pada Xiaomi/Android 14, plus satu emulator arm64:
+1. Speedometer menggunakan fallback Java.
+2. Region menggunakan fallback default.
+3. MAC formatter menggunakan implementasi Java.
+4. Settings sync menggunakan fallback Java.
+5. Roam native optional tidak boleh menggagalkan UI.
+
+### P2: Stabilitas dan compatibility
+
+1. Hapus hidden API.
+2. Tambahkan Xiaomi/MIUI fallback.
+3. Tambahkan Vulkan/OpenGL fallback.
+4. Tambahkan dynamic FPS fallback.
+5. Simpan native tombstone/backtrace.
+
+## Checklist Pengujian
 
 ```bash
-# Periksa library di dalam APK
-unzip -l app.apk 'lib/*'
+# Tampilkan native library yang benar-benar masuk APK
+unzip -l app.apk 'lib/arm64-v8a/*'
+
+# Cek symbol pada library
+nm -D libnfsu2_android.so
+nm -D libnfsu2_roam.so
+nm -D libgame_core.so
+nm -D libgraphics_cache.so
 ```
 
-```bash
-# Periksa symbol/native export
-nm -D libnfsu2_android.so | grep -E 'RegisterNatives|native(SetGameDataDir|RoamStick|FormatMac)'
-```
-
-Validasi perilaku:
-
-- [ ] APK tidak memiliki pesan `library "..." not found` untuk `libnfsu2_roam`, `libroam_rs`, `libgraphics_cache`, `libperf_cores`, atau `libgame_core`.
+- [ ] Kelima `.so` pendukung tersedia di APK.
+- [ ] Tidak ada `dlopen failed: library ... not found`.
 - [ ] Tidak ada `UnsatisfiedLinkError: No implementation found`.
-- [ ] Tidak ada crash saat right-stick atau quick chat.
-- [ ] Speedometer, region, dan MAC formatter bekerja atau tampil sebagai fitur tidak tersedia tanpa crash.
-- [ ] Boot gagal secara bersih jika `SPEED2.EXE` korup.
-- [ ] External OBB unavailable tidak menghentikan game.
-- [ ] WebSocket tetap berhasil.
-- [ ] Tombstone/native backtrace tersedia bila crash tetap terjadi.
+- [ ] Right-stick/quick chat tidak menyebabkan fatal exception.
+- [ ] Speedometer, region, MAC, dan settings tidak crash saat JNI gagal.
+- [ ] `SPEED2.EXE` lolos validasi SHA-256/header.
+- [ ] External storage gagal tidak menghentikan game.
+- [ ] Fallback Vulkan/OpenGL bekerja.
+- [ ] Fallback refresh-rate MIUI/Xiaomi bekerja.
+- [ ] WebSocket tetap terhubung.
+- [ ] Native tombstone/backtrace tersedia saat crash.
